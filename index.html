@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather - iOS Style</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body class="weather-sunny">
+    <div class="background-animations" id="bgAnimations">
+        <div class="sun-glow"></div>
+        <div class="moon"></div>
+        <div class="stars"></div>
+        <div class="rain-container" id="rainContainer"></div>
+        <div class="clouds-container">
+            <div class="cloud c1"></div>
+            <div class="cloud c2"></div>
+            <div class="cloud c3"></div>
+        </div>
+    </div>
+    <div class="app-container">
+        <!-- Search Header -->
+        <header class="search-bar">
+            <div class="search-input-wrapper">
+                <i class="ph ph-magnifying-glass"></i>
+                <input type="text" id="cityInput" placeholder="Search for a city or airport" autocomplete="off">
+            </div>
+            <button id="searchBtn" class="search-btn">Search</button>
+        </header>
+
+        <main id="weatherContent" class="main-content">
+            <!-- Current Weather Overview -->
+            <section class="current-weather">
+                <div class="location-info">
+                    <h1 id="cityName">Colombo</h1>
+                    <p id="currentTemp" class="temp">28°</p>
+                    <p id="weatherDesc" class="description">Mostly Clear</p>
+                    <div class="high-low">
+                        <span>H:<span id="tempMax">31°</span></span>
+                        <span>L:<span id="tempMin">26°</span></span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Hourly Forecast Card -->
+            <section class="card glass-card hourly-forecast">
+                <div class="card-header">
+                    <i class="ph ph-clock"></i>
+                    <span>HOURLY FORECAST</span>
+                </div>
+                <div class="hourly-list" id="hourlyList">
+                    <!-- Hourly items will be injected here -->
+                </div>
+            </section>
+
+            <!-- 10-Day Forecast Card -->
+            <section class="card glass-card daily-forecast">
+                <div class="card-header">
+                    <i class="ph ph-calendar-blank"></i>
+                    <span>7-DAY FORECAST</span>
+                </div>
+                <div class="daily-list" id="dailyList">
+                    <!-- Daily items will be injected here -->
+                </div>
+            </section>
+
+            <!-- Weather Details Grid -->
+            <div class="details-grid">
+                <div class="card glass-card detail-item">
+                    <div class="card-header">
+                        <i class="ph ph-sun"></i>
+                        <span>UV INDEX</span>
+                    </div>
+                    <div class="detail-content">
+                        <h2 id="uvIndex">3</h2>
+                        <p id="uvLevel">Moderate</p>
+                    </div>
+                </div>
+                <div class="card glass-card detail-item">
+                    <div class="card-header">
+                        <i class="ph ph-thermometer-hot"></i>
+                        <span>FEELS LIKE</span>
+                    </div>
+                    <div class="detail-content">
+                        <h2 id="feelsLike">30°</h2>
+                        <p>Humidity is making it feel warmer.</p>
+                    </div>
+                </div>
+                <div class="card glass-card detail-item">
+                    <div class="card-header">
+                        <i class="ph ph-drop"></i>
+                        <span>HUMIDITY</span>
+                    </div>
+                    <div class="detail-content">
+                        <h2 id="humidity">75%</h2>
+                        <p>The dew point is 21° right now.</p>
+                    </div>
+                </div>
+                <div class="card glass-card detail-item">
+                    <div class="card-header">
+                        <i class="ph ph-wind"></i>
+                        <span>WIND</span>
+                    </div>
+                    <div class="detail-content">
+                        <div class="wind-main">
+                            <h2 id="windSpeed">12</h2>
+                            <span>km/h</span>
+                        </div>
+                        <p id="windDir">Direction: SW</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <div id="loader" class="loader hidden">
+            <div class="spinner"></div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
